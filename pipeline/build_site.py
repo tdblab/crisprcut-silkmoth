@@ -96,18 +96,26 @@ def choose_layout(ids, max_cds):
         # Hashing is right for every genome, so it is the default, and the
         # older layout is used only where a species file asks for it by name.
         GENEPATH = "hash"
+    # Each index entry is one 32-bit number holding a gene number and a
+    # position. The largest gene number is len(ids) - 1 and the largest
+    # position is max_cds - 1, so each needs exactly as many bits as that
+    # value, and no more.
     need_gene = max(1, len(ids) - 1).bit_length()
+    bits_for = lambda v: max(1, v).bit_length()
     if SEQ_OFFSTEP is None:
-        # base offsets are nicer to debug, so keep them while they fit
-        SEQ_OFFSTEP = (need_gene + max(1, max_cds).bit_length()) > 32
+        # Base positions read more plainly, so they are kept while they fit
+        # with a couple of bits to spare. Past that the position is counted in
+        # sampling steps, which is all the index ever looks up anyway.
+        SEQ_OFFSTEP = need_gene + bits_for(max_cds - 1) > 30
     unit = SEQ_STEP if SEQ_OFFSTEP else 1
     if SEQ_OFFBITS is None:
-        need_off = max(1, max_cds // unit).bit_length() + 1
+        need_off = bits_for((max_cds - 1) // unit)
         SEQ_OFFBITS = min(18, 32 - need_gene)
         if SEQ_OFFBITS < need_off:
             raise SystemExit(
-                "cannot fit %d genes and offsets up to %d in 32 bits"
-                % (len(ids), max_cds))
+                "cannot fit %d genes and positions up to %d in 32 bits: "
+                "%d bits for the gene leaves %d for the position, %d needed"
+                % (len(ids), max_cds, need_gene, SEQ_OFFBITS, need_off))
     print("  layout: genepath=%s offstep=%s offbits=%d (%d genes, longest CDS %d)"
           % (GENEPATH or "legacy", SEQ_OFFSTEP, SEQ_OFFBITS, len(ids), max_cds))
 

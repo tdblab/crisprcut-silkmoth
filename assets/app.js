@@ -1212,10 +1212,16 @@ function renderManual() {
       many coding exons it has, and how many different versions of the gene
       (isoforms) are annotated.</p>
     ${hasFly() ? `<p>The confidence label on the fly gene is worth a glance.
-      <b>High</b> means the two genes are each other's best match in both
-      directions, which is the strongest evidence of a true equivalent.
-      <b>Low</b> means the name comes from family resemblance rather than a
-      clean one-to-one match, so treat the name as a hint and not a fact.</p>`
+      <b>High</b> means the two are each other's best match in both directions
+      and the proteins line up well, which is the strongest evidence of a true
+      equivalent. <b>Medium</b> means one of those two held but not both.
+      <b>Low</b>, where you see it, means the name comes from family
+      resemblance rather than a clean one-to-one match.</p>
+    <p>Whatever the label, the fly name is a signpost for finding the gene,
+      not a statement that the two genes do the same job. Insects carry large
+      families of related genes, and within a family the closest fly gene can
+      be the wrong one. The ${esc(idWord())} is the identifier to trust, and
+      the one to quote in a paper.</p>`
       : ""}
 
     <h2 id="m-map">The picture at the top</h2>

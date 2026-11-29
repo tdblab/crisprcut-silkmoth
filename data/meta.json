@@ -4,7 +4,7 @@
  "assembly": "ASM3026992v2 (GCF_030269925.1)",
  "annotation": "NCBI RefSeq, ASM3026992v2",
  "genepath": "hash",
- "fly": false,
+ "fly": true,
  "idword": "LOC number or gene symbol",
  "namerule": "are the NCBI RefSeq names, which for this genome are often LOC numbers, so try a gene symbol, part of the protein description, or the LOC number itself",
  "genome_mb": 462,
