@@ -1,0 +1,38 @@
+{
+ "species": "Bombyx mori",
+ "common": "domestic silkmoth",
+ "assembly": "ASM3026992v2 (GCF_030269925.1)",
+ "annotation": "NCBI RefSeq, ASM3026992v2",
+ "genepath": "hash",
+ "fly": false,
+ "idword": "LOC number or gene symbol",
+ "namerule": "are the NCBI RefSeq names, which for this genome are often LOC numbers, so try a gene symbol, part of the protein description, or the LOC number itself",
+ "genome_mb": 462,
+ "examples": [
+  "Dpp",
+  "Inv",
+  "Ubx",
+  "abd-A",
+  "Abd-b",
+  "ap"
+ ],
+ "hint_bar": "Gene, LOC number, protein name, or sequence",
+ "hint_hero": "Search a gene or protein name, or paste a sequence",
+ "n_genes": 13458,
+ "n_guides_published": 134509,
+ "n_scanned": 520563,
+ "top_n": 10,
+ "more_n": 20,
+ "nuclease": "SpCas9, 20 nt spacer, NGG PAM",
+ "ot_search": "complete to 4 mismatches, NGG and NAG PAMs, both strands, whole assembly (461.7 Mb)",
+ "weights": {
+  "mm": [
+   20,
+   4,
+   0.6,
+   0.08,
+   0.004
+  ],
+  "nag": 0.1
+ }
+}
