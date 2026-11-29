@@ -1215,8 +1215,9 @@ function renderManual() {
       <b>High</b> means the two are each other's best match in both directions
       and the proteins line up well, which is the strongest evidence of a true
       equivalent. <b>Medium</b> means one of those two held but not both.
-      <b>Low</b>, where you see it, means the name comes from family
-      resemblance rather than a clean one-to-one match.</p>
+      <b>Low</b> means they are still each other's best match, but the
+      proteins line up over only part of their length, so treat the name as a
+      good lead rather than a settled call.</p>
     <p>Whatever the label, the fly name is a signpost for finding the gene,
       not a statement that the two genes do the same job. Insects carry large
       families of related genes, and within a family the closest fly gene can
