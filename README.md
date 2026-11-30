@@ -1,10 +1,10 @@
-<p align="center"><img src="assets/logo.svg" alt="CrispCut" width="360"></p>
+<p align="center"><img src="assets/logo.svg" alt="CRISPRCut" width="360"></p>
 
-# CrispCut
+# CRISPRCut
 
 Precomputed, off-target-verified SpCas9 guides for every protein-coding gene of
 a genome, each one paired with primers for amplicon sequencing. Built for
-non-model organisms, where no such resource exists. CrispCut is the
+non-model organisms, where no such resource exists. CRISPRCut is the
 precomputed companion to [NEO-CRISPR](https://github.com/tdblab/NEO-CRISPR):
 that tool designs guides on demand for a genome you supply, this one ships the
 answers already computed and checked.
@@ -23,12 +23,12 @@ GitHub Pages, Cloudflare Pages, an S3 bucket, or a USB stick.
 
 ## The other species
 
-This is one species of CrispCut. The list of all of them lives in
-[`tdblab/CrispCut`](https://github.com/tdblab/CrispCut), and this site reads it
+This is one species of CRISPRCut. The list of all of them lives in
+[`tdblab/CRISPRCut`](https://github.com/tdblab/CRISPRCut), and this site reads it
 from there to fill the species switcher in its header. If the hub cannot be
 reached, the switcher does not appear and everything else works as before.
 
-Hub: **https://tirthadasbanerjee.com/CrispCut/**, which searches every species at
+Hub: **https://tirthadasbanerjee.com/CRISPRCut/**, which searches every species at
 once. Its DEPLOY.md has the steps for putting all of this on GitHub Pages.
 
 ## What is in here
@@ -60,7 +60,7 @@ works from a folder, from a USB stick, and with no network at all.
 This works because every data file is a classic script rather than JSON fetched
 over the network (see *Data format* below). Browsers block `fetch()` over
 `file://`, which is what breaks most static data sites when opened from disk;
-loading a `<script>` from disk is still allowed, so CrispCut sidesteps it.
+loading a `<script>` from disk is still allowed, so CRISPRCut sidesteps it.
 
 If you would rather serve it properly while developing, `start.bat` (Windows)
 or `./start.sh` (macOS, Linux) will serve this folder at
@@ -93,11 +93,11 @@ numbers, which keeps that index at 20 MB instead of about 30 MB.
 ## Hosting
 
 The steps are in [DEPLOY.md](DEPLOY.md), written for GitHub Desktop: unzip,
-rename the folder to `crispcut-bicyclus`, add it in Desktop, commit, publish, then
-switch on Pages. It covers all five CrispCut repositories in order, and what to
+rename the folder to `crisprcut-bicyclus`, add it in Desktop, commit, publish, then
+switch on Pages. It covers all five CRISPRCut repositories in order, and what to
 do when something does not appear.
 
-This site is served at **https://tirthadasbanerjee.com/crispcut-bicyclus/**, because the
+This site is served at **https://tirthadasbanerjee.com/crisprcut-bicyclus/**, because the
 custom domain is configured on the `tdblab.github.io` repository and every
 project site under that account is served beneath it.
 
